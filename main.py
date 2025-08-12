@@ -1,6 +1,9 @@
 import requests
 import time
 from pypdf import PdfReader
+from dotenv import load_dotenv
+import os
+load_dotenv()
 
 # Define the text and voice characteristics
 reader=PdfReader('twinkel.pdf')
@@ -14,7 +17,7 @@ for i in range(num_pages):
 text=text[:500]
 # Set up your API credentials
 headers = {
-    "x-api-key":"f7b85522-7d10-4208-aa7e-f88313e21163",  # Replace with your actual API key
+    "x-api-key":os.getenv("API_KEY"),  # Replace with your actual API key
     "Content-Type": "application/json"
 }
 
